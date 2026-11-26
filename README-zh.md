@@ -12,6 +12,7 @@
 | [design/](./design/) | 设计不像机器生成的界面 |
 | [data/](./data/) | 按 HTTP 接口拉取业务数据 |
 | [docs/](./docs/) | 将多篇文档与配套资源构建并校验为可离线交付的文档成品 |
+| [verification/](./verification/) | 诊断、瘦身或搭建项目的可运行验证与评测底座 |
 
 分组只影响仓库组织方式：每个 skill 保留自己的目录名，因此安装 `engineering/brutal-advisor` 得到的技能名仍是 `brutal-advisor`。主题是开放集合——新技能找不到合适归属时，新建一个主题，而不是塞进一个不对的主题。
 
@@ -44,6 +45,12 @@
 | Skill | 说明 |
 |-------|------|
 | [single-file-docs-site](./docs/single-file-docs-site/) | 将多篇 Markdown 与本地图片打包为零依赖、可离线打开的三栏单页 HTML 文档站（含 `⌘K` 全文搜索、移动端抽屉、`--init` 初始化与 `--check` 一致性门禁） |
+
+### verification/
+
+| Skill | 说明 |
+|-------|------|
+| [eval-harness](./verification/eval-harness/) | 按仓库原型诊断、瘦身或从零搭建项目验证与评测底座：强制落实真机接线与同场景差分校验、不可变 `evals/` 门禁、必败变异先行、脱敏实源录制夹具，并内置零依赖防自欺审计探针 |
 
 ## 安装
 

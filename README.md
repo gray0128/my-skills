@@ -12,6 +12,7 @@ Personal agent skills, grouped into topic directories.
 | [design/](./design/) | Designing interfaces that do not look machine-made |
 | [data/](./data/) | Fetching domain data over HTTP |
 | [docs/](./docs/) | Packaging and validating project documentation artifacts |
+| [verification/](./verification/) | Building, auditing, and hardening project verification and evaluation harnesses |
 
 Grouping is only a repository concern: each skill keeps its own directory name, so installing `engineering/brutal-advisor` yields a skill named `brutal-advisor`. Topics are open-ended — a new skill that fits none of them gets a new topic rather than a wrong one.
 
@@ -44,6 +45,12 @@ These skills produce a visual artifact rather than a judgement about existing wo
 | Skill | Description |
 |-------|-------------|
 | [single-file-docs-site](./docs/single-file-docs-site/) | Bundle Markdown docs and local images into a zero-dependency, offline three-column single-file HTML site (`⌘K` search, mobile drawer, `--init` scaffolding, and `--check` consistency gate) |
+
+### verification/
+
+| Skill | Description |
+|-------|-------------|
+| [eval-harness](./verification/eval-harness/) | Audit, prune, or bootstrap a project's verification and eval harness by repo archetype: enforce real-DUT wiring, immutable `evals/` CI guards, mutant-first checks, sanitized live cassettes, and zero-dependency anti-deception probing |
 
 ## Install
 
