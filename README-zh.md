@@ -11,7 +11,7 @@
 | [engineering/](./engineering/) | 判断方案、方向与决策，不改被审视的实现 |
 | [design/](./design/) | 设计不像机器生成的界面 |
 | [data/](./data/) | 按 HTTP 接口拉取业务数据 |
-| [docs/](./docs/) | 将多篇文档与配套资源构建并校验为可离线交付的文档成品 |
+| [docs/](./docs/) | 编写、构建、校验与发布技术文档、OINK 知识空间及离线文档成品 |
 | [verification/](./verification/) | 诊断、瘦身或搭建项目的可运行验证与评测底座 |
 
 分组只影响仓库组织方式：每个 skill 保留自己的目录名，因此安装 `engineering/brutal-advisor` 得到的技能名仍是 `brutal-advisor`。主题是开放集合——新技能找不到合适归属时，新建一个主题，而不是塞进一个不对的主题。
@@ -44,6 +44,8 @@
 
 | Skill | 说明 |
 |-------|------|
+| [oink](./docs/oink/) | 使用 OINK（`pgsty/oink@v1.8.0`）Hugo 文档主题建站、配置 `hugo.yaml`、设计阅读壳与视觉预设，并编写原生 Markdown 扩展组件与图表（覆盖 `proto` 离线模式与独立站） |
+| [proto](./docs/proto/) | 使用 `proto` CLI 发布、检索与管理原型（`drop`）、单篇文档（`doc`）、OINK 多页空间（`space`）、合集、受控分享袋（`bundle`）、版本生命周期及多仓代码漂移（`garden`） |
 | [single-file-docs-site](./docs/single-file-docs-site/) | 将多篇 Markdown 与本地图片打包为零依赖、可离线打开的三栏单页 HTML 文档站（含 `⌘K` 全文搜索、移动端抽屉、`--init` 初始化与 `--check` 一致性门禁） |
 
 ### verification/

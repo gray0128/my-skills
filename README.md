@@ -11,7 +11,7 @@ Personal agent skills, grouped into topic directories.
 | [engineering/](./engineering/) | Judging plans, direction, and decisions without changing the work under review |
 | [design/](./design/) | Designing interfaces that do not look machine-made |
 | [data/](./data/) | Fetching domain data over HTTP |
-| [docs/](./docs/) | Packaging and validating project documentation artifacts |
+| [docs/](./docs/) | Authoring, building, validating, and publishing project documentation and knowledge hubs |
 | [verification/](./verification/) | Building, auditing, and hardening project verification and evaluation harnesses |
 
 Grouping is only a repository concern: each skill keeps its own directory name, so installing `engineering/brutal-advisor` yields a skill named `brutal-advisor`. Topics are open-ended — a new skill that fits none of them gets a new topic rather than a wrong one.
@@ -44,6 +44,8 @@ These skills produce a visual artifact rather than a judgement about existing wo
 
 | Skill | Description |
 |-------|-------------|
+| [oink](./docs/oink/) | Author and configure OINK (`pgsty/oink@v1.8.0`) Hugo documentation sites (`hugo.yaml`, shells, presets, and native Markdown components/diagrams) for both `proto` offline spaces and standalone sites |
+| [proto](./docs/proto/) | Operate `proto` CLI to publish, search, and govern prototypes (`drop`), single docs (`doc`), OINK spaces (`space`), collections, share bundles, releases, and multi-repo drift (`garden`) |
 | [single-file-docs-site](./docs/single-file-docs-site/) | Bundle Markdown docs and local images into a zero-dependency, offline three-column single-file HTML site (`⌘K` search, mobile drawer, `--init` scaffolding, and `--check` consistency gate) |
 
 ### verification/
