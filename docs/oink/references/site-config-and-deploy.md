@@ -1,4 +1,4 @@
-# OINK v1.8.0 站点配置与双模式部署参考
+# OINK v1.9.0 站点配置与双模式部署参考
 
 ## 1. 模式 A：`proto` 托管的离线 `space` 配置蓝图
 
@@ -59,7 +59,7 @@ params:
 
 ```bash
 hugo mod init github.com/<owner>/<repo>
-hugo mod get github.com/pgsty/oink@v1.8.0
+hugo mod get github.com/pgsty/oink@v1.9.0
 ```
 
 `hugo.yaml` 在模式 A 的 `markup` 与 `outputs` 基础上，改用 Hugo Module 导入并按需启用多语言、Landing 首页与外网功能：
@@ -107,7 +107,7 @@ params:
 
 ### 2.2 GitHub Pages 部署流水线要点
 
-1. 安装 Go（解析 `go.mod`）与 Hugo Extended `>= 0.170.0`。
+1. 安装 Go（解析 `go.mod`）与 Hugo Extended `>= 0.171.0`（推荐 `0.172.0+`）。
 2. 构建命令保留警告可见（不设 `--panicOnWarning`）：
    ```bash
    hugo --cleanDestinationDir --gc --minify --environment production \
@@ -119,6 +119,6 @@ params:
 
 当需要查询未在本文中列举的小众参数（如 `blog_gallery`、`expo`、`map`、`feedback`、`giscus`、`keyboard_nav`、`page_context_menu`、`book_number`、`upstream_*` 等）时，直接读取本机已缓存的权威 JSON Schema：
 
-- `~/.cache/prototype-manager/oink/v1.8.0/themes/oink/schema/site-params.schema.json`
-- `~/.cache/prototype-manager/oink/v1.8.0/themes/oink/schema/front-matter.schema.json`
-- `~/.cache/prototype-manager/oink/v1.8.0/themes/oink/schema/nav.v1.schema.json`
+- `~/.cache/prototype-manager/oink/v1.9.0/themes/oink/schema/site-params.schema.json`
+- `~/.cache/prototype-manager/oink/v1.9.0/themes/oink/schema/front-matter.schema.json`
+- `~/.cache/prototype-manager/oink/v1.9.0/themes/oink/schema/nav.v1.schema.json`

@@ -14,7 +14,7 @@ title: docs 主题：文档构建与交付
 
 | 技能 | 何时用 |
 |---|---|
-| `oink` | 使用 OINK (`pgsty/oink@v1.8.0`) Hugo 文档主题建站、配置 `hugo.yaml`、设计阅读壳与视觉预设，并编写原生 Markdown 扩展组件与图表 |
+| `oink` | 使用 OINK (`pgsty/oink@v1.9.0`) Hugo 文档主题建站、配置 `hugo.yaml`、设计阅读壳与视觉预设，并编写原生 Markdown 扩展组件与图表 |
 | `proto` | 使用 `proto` CLI 发布、检索与管理 `drop`/`doc`/`space`、合集、受控分享袋（`bundle`）、版本生命周期及多仓代码漂移（`garden`） |
 | `single-file-docs-site` | 将多篇 Markdown 与本地图片打包为可离线打开的三栏单页 HTML 文档站，并提供脚手架初始化与一致性校验 |
 

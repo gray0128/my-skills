@@ -37,8 +37,8 @@
 
 | 命令 | 核心参数 | 说明 |
 | --- | --- | --- |
-| `proto toolchain doctor` | `--format json` | 检查本机 `hugo >= 0.170.0`（支持 `PROTO_HUGO_BIN` 覆盖）及 `pgsty/oink@v1.8.0` 缓存 |
-| `proto toolchain install` | `[--force]` | 按固定 SHA-256 校验安装 `oink@v1.8.0` 到缓存目录（支持 `PROTO_CACHE_DIR`） |
+| `proto toolchain doctor` | `--format json` | 检查本机 `hugo >= 0.171.0`（支持 `PROTO_HUGO_BIN` 覆盖）及 `pgsty/oink@v1.9.0` 缓存 |
+| `proto toolchain install` | `[--force]` | 按固定 SHA-256 校验安装 `oink@v1.9.0` 到缓存目录（支持 `PROTO_CACHE_DIR`） |
 | `proto space init [dir]` | `--slug`, `--title`, `--visibility`, `--preset`, `--collection`, `--domain`, `--doc-type`, `--history-visible`, `--with-repos-example`, `--force` | 生成符合离线与检索契约的完整 OINK `space` 骨架（保留已有 `.gitignore`） |
 | `proto space check [dir]` | `--allow-external-cdn`, `--build` | 静态离线检查 + `hugo.yaml` 配置告警；加 `--build` 实编译并校验 `navigation.json` 与 `index.md` |
 | `proto space preview [dir]` | `--bind`, `--port`, `-D/--build-drafts`, `--print-command` | 启动本地带缓存主题的 `hugo server`；`--format json` 模式下必须配 `--print-command` |
@@ -96,8 +96,9 @@
 | `SANITIZE_SECRET_BLOCKED` | 命中 L0 私钥 / PAT / `sk-` / `AKIA` / `.git/config` | 清理或移出敏感文件（必要时加入 `.protoignore`），重新预检；不可绕过 |
 | `SANITIZE_PUBLIC_BLOCKED` | `public` 资产命中 `sanitize.toml` 私有指纹或未放行外链 CDN | 脱敏替换为通用示例，或改用 `--visibility password|private`；确需保留外链才加 `--allow-external-cdn` |
 | `OINK_EXTERNAL_DEPENDENCY_BLOCKED` | 命中 `drawio`、`plantuml.svg_image_url`、远程 `!include` 或未加白 `map.tiles` | 移除外部依赖改用内置 WASM 渲染；地图瓦片仅在允许外链时加白或传 `--allow-external-cdn` |
-| `HUGO_NOT_FOUND` / `HUGO_VERSION_TOO_OLD` | 未找到 Hugo 或版本 `< 0.170.0` | 按 `error.suggested_action` 安装/升级 Hugo Extended，或用 `PROTO_HUGO_BIN` 指定路径 |
-| `OINK_CHECKSUM_MISMATCH` | 下载的 OINK v1.8.0 压缩包 SHA-256 校验不匹配 | 检查网络劫持/环境变量 `PROTO_OINK_ARCHIVE_URL` 后跑 `proto toolchain install --force` |
+| `HUGO_NOT_FOUND` / `HUGO_VERSION_TOO_OLD` | 未找到 Hugo 或版本 `< 0.171.0` | 按 `error.suggested_action` 安装/升级 Hugo Extended，或用 `PROTO_HUGO_BIN` 指定路径 |
+| `OINK_SEARCH_INDEX_INVALID` | 编译产出的 `offline-search-*.json` 含 `&#34;` 转义残留或 JSON 非法 | 升级本机 Hugo 至 `>= 0.171.0`（推荐 `0.172.0+`）后重跑 `proto space check --build` |
+| `OINK_CHECKSUM_MISMATCH` | 下载的 OINK v1.9.0 压缩包 SHA-256 校验不匹配 | 检查网络劫持/环境变量 `PROTO_OINK_ARCHIVE_URL` 后跑 `proto toolchain install --force` |
 | `SPACE_NOT_VALID` | 目标目录缺 `content/` 或 `hugo.*` 配置文件 | 运行 `proto space init <dir>` 或切换至 `space` 根目录 |
 | `DRIFT_DETECTED` | `--fail-on-drift` 模式下检测到代码锚点修改/重命名/删除或映射失效 | 运行 `proto garden drift-check --output full` 核对变更，更新文档与 `verified_commits` |
 | `BLOB_BEING_PURGED` | 上传块恰巧撞上服务端两阶段 `purge` 删除锁（`retryable: true`） | CLI 会自动退避重传；若仍失败直接重试 `publish` |

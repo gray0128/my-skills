@@ -1,17 +1,17 @@
 ---
 name: oink
-description: 使用 OINK (`pgsty/oink@v1.8.0`) Hugo 文档主题建站、配置 `hugo.yaml`、设计阅读壳与视觉预设，以及编写原生 Markdown 扩展组件（提示块、步骤、卡片、标签页、目录树、Mermaid/PlantUML/Markmap/ECharts/Infographic/KaTeX、字段表等）。同时覆盖 `proto` 托管离线发布模式与独立站（Hugo Module / GitHub Pages / Cloudflare Pages）模式。
+description: 使用 OINK (`pgsty/oink@v1.9.0`) Hugo 文档主题建站、配置 `hugo.yaml`、设计阅读壳与视觉预设，以及编写原生 Markdown 扩展组件（提示块、步骤、卡片、标签页、目录树、Mermaid/PlantUML/Markmap/ECharts/Infographic/KaTeX、字段表等）。同时覆盖 `proto` 托管离线发布模式与独立站（Hugo Module / GitHub Pages / Cloudflare Pages）模式。
 ---
 
-# OINK (`v1.8.0`) 建站与写作指南
+# OINK (`v1.9.0`) 建站与写作指南
 
-OINK 是面向工程文档的本地优先（local-first）Hugo 主题，自带 5 种阅读壳（`docs` / `book` / `blog` / `swagger` / `expo`）、6 种视觉预设（`paper` / `slate` / `github` / `ink` / `news` / `terminal`）、离线 BM25 搜索及 29 个短代码与 18 个 Render Hooks。构建仅依赖 Hugo（`>= 0.170.0`），不需要 Node.js、npm、Sass 或 PostCSS。
+OINK 是面向工程文档的本地优先（local-first）Hugo 主题，自带 5 种阅读壳（`docs` / `book` / `blog` / `swagger` / `expo`）、6 种视觉预设（`paper` / `slate` / `github` / `ink` / `news` / `terminal`）、离线 BM25 搜索及 29 个短代码与 18 个 Render Hooks。构建仅依赖 Hugo（`>= 0.171.0`，推荐 `0.172.0+`），不需要 Node.js、npm、Sass 或 PostCSS。
 
 ## 1. 先选定运行模式
 
 | 维度 | 模式 A：`proto` 托管（离线自包含） | 模式 B：独立站（GitHub Pages / CF Pages） |
 | --- | --- | --- |
-| 初始化入口 | `proto space init <dir>`（或单篇 `proto publish <file>.md`） | `pgsty/oink-starter` 或 `hugo mod init` + `hugo mod get github.com/pgsty/oink@v1.8.0` |
+| 初始化入口 | `proto space init <dir>`（或单篇 `proto publish <file>.md`） | `pgsty/oink-starter` 或 `hugo mod init` + `hugo mod get github.com/pgsty/oink@v1.9.0` |
 | 主题引入 | `hugo.yaml` 写 `theme: "oink"`，**不要建 `go.mod`** | `module.imports` 引入 `github.com/pgsty/oink`（或 `themes/oink` 子模块） |
 | 首页模板 | `layouts/docs/home.html` + `params.ui.docs_sidebar_root: home` | `data/home.yaml` 驱动 Landing 页（或覆盖 `layouts/`） |
 | 检索输出 | `outputs` 必须含 `markdown` 与 `NAVJSON` | 按需开启 `HTML`、`RSS`、`print`、`markdown`、`LLMS`、`LLMSFULL`、`NAVJSON` |
@@ -54,10 +54,11 @@ OINK 是面向工程文档的本地优先（local-first）Hugo 主题，自带 5
 ## 5. 高频踩坑清单与渐进披露
 
 - `{.steps}`、`{.cards}`、`{.fields}` **必须紧贴列表或表格最后一行**，中间多空一行会被 Goldmark 静默忽略并原样显示花括号。
-- OINK `v1.8.0` **已移除 `social` 短代码**，引用社交贴文一律改用 `> [!SOCIAL]` 提示块。
+- OINK `v1.8.0+` **已移除 `social` 短代码**，引用社交贴文一律改用 `> [!SOCIAL]` 提示块。
+- OINK `v1.9.0` 依赖 Hugo `>= 0.171.0`（在 Hugo `0.170.x` 下其 `.txt` 离线搜索索引会被 HTML 转义为 `&#34;` 导致搜索崩溃）；同时避免在叶子页写裸 `../` 链接，优先写明具体同级/目标目录路径（如 `../rpeq95/`）。
 - `markmap` 与 `plantuml` 默认关闭；若在文档中写了这两种围栏，务必在 `hugo.yaml` 开启 `params.markmap: true` 与 `params.plantuml.enable: true`（`proto space init` 已默认开启）。
 - 大型 `markmap` 固定 300px 高，建议包进 `> [!DETAILS]` 折叠块（内部每行必须以 `>` 开头）。
 - **渐进披露参考**：
   - 全量组件参数与可直接复用的代码片段：读 [references/components.md](references/components.md)
   - 两种模式完整 `hugo.yaml` 模板、多语言 Duo View、Landing 页与 GitHub Pages 部署：读 [references/site-config-and-deploy.md](references/site-config-and-deploy.md)
-  - 穷举冷门配置键或 Frontmatter 键：直接按需查阅本机缓存 `~/.cache/prototype-manager/oink/v1.8.0/themes/oink/schema/{front-matter,site-params,nav.v1}.schema.json`
+  - 穷举冷门配置键或 Frontmatter 键：直接按需查阅本机缓存 `~/.cache/prototype-manager/oink/v1.9.0/themes/oink/schema/{front-matter,site-params,nav.v1}.schema.json`

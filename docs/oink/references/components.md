@@ -1,6 +1,6 @@
-# OINK v1.8.0 组件与原生 Markdown 语法参考
+# OINK v1.9.0 组件与原生 Markdown 语法参考
 
-以下语法均已对照 `pgsty/oink@v1.8.0` 模板与测试站点核验。
+以下语法均已对照 `pgsty/oink@v1.9.0` 模板与测试站点核验。
 
 ## 1. 提示块、折叠块与社交引用（Callouts）
 

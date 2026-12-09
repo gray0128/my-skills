@@ -5,7 +5,7 @@ description: 使用 `proto` CLI 发布、检索与管理原型（`drop`）、单
 
 # `proto` CLI 操作与契约指南
 
-`proto` 是 Prototype Manager & HTML Knowledge Hub 的命令行客户端：本地执行多态编译（`doc`/`space` 使用 Hugo + `pgsty/oink@v1.8.0`）与 L0–L2 分级脱敏门禁，通过内容寻址（R2 CAS）原子发布至三信任域边缘网关（管理域 / 零凭据公开域 / 受控金库域）。
+`proto` 是 Prototype Manager & HTML Knowledge Hub 的命令行客户端：本地执行多态编译（`doc`/`space` 使用 Hugo + `pgsty/oink@v1.9.0`）与 L0–L2 分级脱敏门禁，通过内容寻址（R2 CAS）原子发布至三信任域边缘网关（管理域 / 零凭据公开域 / 受控金库域）。
 
 **凭据与密码红线**：严禁在对话回复、日志文件或持久记忆中输出 `ADMIN_API_KEY` 原文，以及 `publish --auto-password`、`share info`、`collection info`、`bundle info` 返回的明文分享密码。
 
@@ -82,4 +82,4 @@ proto publish                                 # 在含 .proto.json 的目录直�
 
 - 完整子命令参数、JSON 信封格式与语义错误码处置表：读 [references/cli-operations.md](references/cli-operations.md)
 - `.proto.json`、`.protoignore`、`.oink-repos.yaml`、`sanitize.toml`、`taxonomy/*.yml` 与 `drop` 检索边车规范：读 [references/contracts-and-schemas.md](references/contracts-and-schemas.md)
-- 编写 OINK v1.8.0 Markdown 组件、图表短代码、配置 `hugo.yaml` 或独立部署站点：加载 `oink` Skill
+- 编写 OINK v1.9.0 Markdown 组件、图表短代码、配置 `hugo.yaml` 或独立部署站点：加载 `oink` Skill

@@ -44,7 +44,7 @@
 
 | Skill | 说明 |
 |-------|------|
-| [oink](./docs/oink/) | 使用 OINK（`pgsty/oink@v1.8.0`）Hugo 文档主题建站、配置 `hugo.yaml`、设计阅读壳与视觉预设，并编写原生 Markdown 扩展组件与图表（覆盖 `proto` 离线模式与独立站） |
+| [oink](./docs/oink/) | 使用 OINK（`pgsty/oink@v1.9.0`）Hugo 文档主题建站、配置 `hugo.yaml`、设计阅读壳与视觉预设，并编写原生 Markdown 扩展组件与图表（覆盖 `proto` 离线模式与独立站） |
 | [proto](./docs/proto/) | 使用 `proto` CLI 发布、检索与管理原型（`drop`）、单篇文档（`doc`）、OINK 多页空间（`space`）、合集、受控分享袋（`bundle`）、版本生命周期及多仓代码漂移（`garden`） |
 | [single-file-docs-site](./docs/single-file-docs-site/) | 将多篇 Markdown 与本地图片打包为零依赖、可离线打开的三栏单页 HTML 文档站（含 `⌘K` 全文搜索、移动端抽屉、`--init` 初始化与 `--check` 一致性门禁） |
 
