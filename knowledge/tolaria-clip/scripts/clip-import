@@ -1,0 +1,135 @@
+#!/usr/bin/env bash
+# 抓取外部文章（X 推文 / X Article / 微信公众号 / 普通网页）直写 Tolaria Vault 生成 Clip 笔记。
+# 正文与图片都由 ego-browser 在同一个 Page 内抓取，图片落到 attachments/clips/<日期>-<平台>-<hash>/。
+#
+#   bash scripts/clip-import <url> [--vault <dir>] [--topic "[[主题]]"]... [--status inbox] [--dry-run]
+#
+# 幂等：vault 里已存在同 source_url 的 Clip 时直接跳过，退出码 0。
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+usage() {
+  cat <<'EOF'
+用法: scripts/clip-import <url> [--vault <dir>] [--topic "[[主题]]"]... [--status <status>] [--dry-run]
+
+  --vault   目标 Tolaria Vault 目录（默认依次取 TOLARIA_VAULT、脚本所属 Vault 或 ~/.config/com.tolaria.app/vaults.json 的 active_vault）
+  --topic   写入 frontmatter topics 的 wikilink，可重复
+  --status  默认 inbox（inbox → organized → archived）
+  --dry-run 只打印将要生成的笔记与图片列表，不写文件
+EOF
+}
+
+URL=""
+VAULT_ARG=""
+STATUS="inbox"
+DRY=0
+TOPICS=()
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --vault)
+      if [[ $# -lt 2 ]]; then echo "参数 --vault 缺少目录值" >&2; usage >&2; exit 2; fi
+      VAULT_ARG="$2"; shift 2 ;;
+    --topic)
+      if [[ $# -lt 2 ]]; then echo "参数 --topic 缺少主题值" >&2; usage >&2; exit 2; fi
+      TOPICS+=("$2"); shift 2 ;;
+    --status)
+      if [[ $# -lt 2 ]]; then echo "参数 --status 缺少状态值" >&2; usage >&2; exit 2; fi
+      STATUS="$2"; shift 2 ;;
+    --dry-run) DRY=1; shift ;;
+    -h|--help) usage; exit 0 ;;
+    -*) echo "未知参数: $1" >&2; usage >&2; exit 2 ;;
+    *)
+      if [[ -n "$URL" ]]; then echo "多余的位置参数: $1" >&2; usage >&2; exit 2; fi
+      URL="$1"; shift ;;
+  esac
+done
+
+if [[ -z "$URL" ]]; then
+  usage >&2
+  exit 2
+fi
+
+resolve_vault() {
+  if [[ -n "$VAULT_ARG" ]]; then
+    printf '%s\n' "$VAULT_ARG"
+    return 0
+  fi
+  if [[ -n "${TOLARIA_VAULT:-}" ]]; then
+    printf '%s\n' "$TOLARIA_VAULT"
+    return 0
+  fi
+
+  local parent_dir
+  parent_dir="$(cd "$SCRIPT_DIR/.." && pwd)"
+  if [[ ! -f "$parent_dir/SKILL.md" ]] && { [[ -f "$parent_dir/type.md" ]] || [[ -f "$parent_dir/clip.md" ]] || [[ -d "$parent_dir/views" ]]; }; then
+    printf '%s\n' "$parent_dir"
+    return 0
+  fi
+
+  local vaults_json="$HOME/.config/com.tolaria.app/vaults.json"
+  if [[ -f "$vaults_json" ]]; then
+    python3 - "$vaults_json" <<'PY'
+import json, os, sys
+
+with open(sys.argv[1], "r", encoding="utf-8") as fh:
+    data = json.load(fh)
+
+candidates = []
+active = data.get("active_vault")
+if isinstance(active, str) and active:
+    candidates.append(active)
+for entry in data.get("vaults") or []:
+    if isinstance(entry, dict) and entry.get("mounted", True) is not False:
+        path = entry.get("path")
+        if isinstance(path, str) and path:
+            candidates.append(path)
+
+for path in candidates:
+    if os.path.isdir(path):
+        print(path)
+        sys.exit(0)
+sys.exit(1)
+PY
+    return $?
+  fi
+
+  return 1
+}
+
+VAULT="$(resolve_vault || true)"
+if [[ -z "$VAULT" ]] || [[ ! -d "$VAULT" ]]; then
+  echo "未找到有效的 Tolaria Vault 目录（可通过 --vault <dir> 或 TOLARIA_VAULT 指定）" >&2
+  exit 2
+fi
+VAULT="$(cd "$VAULT" && pwd)"
+
+if ! command -v ego-browser >/dev/null 2>&1; then
+  echo "未找到 ego-browser，先安装 Ego Lite（见 ego-browser Skill 的 references/install.md）" >&2
+  exit 1
+fi
+
+EXISTING="$(grep -rlF --include='*.md' --exclude-dir=.git --exclude-dir=attachments -- "source_url: \"$URL\"" "$VAULT" || true)"
+if [[ -n "$EXISTING" ]]; then
+  echo "已存在同 source_url 的 Clip，跳过：" >&2
+  echo "$EXISTING" >&2
+  exit 0
+fi
+
+JOB_JSON="$(python3 - "$URL" "$VAULT" "$STATUS" "$DRY" ${TOPICS[@]+"${TOPICS[@]}"} <<'PY'
+import json, sys
+
+url, vault, status, dry = sys.argv[1:5]
+print(json.dumps({
+    "url": url,
+    "vault": vault,
+    "status": status,
+    "dryRun": dry == "1",
+    "topics": sys.argv[5:],
+}, ensure_ascii=False))
+PY
+)"
+
+{ printf 'const JOB = %s;\n' "$JOB_JSON"; cat "$SCRIPT_DIR/clip-import.mjs"; } | ego-browser nodejs

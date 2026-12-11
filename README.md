@@ -13,6 +13,7 @@ Personal agent skills, grouped into topic directories.
 | [data/](./data/) | Fetching domain data over HTTP |
 | [docs/](./docs/) | Authoring, building, validating, and publishing project documentation and knowledge hubs |
 | [verification/](./verification/) | Building, auditing, and hardening project verification and evaluation harnesses |
+| [knowledge/](./knowledge/) | Clipping, structuring, and organizing personal Markdown knowledge vaults |
 
 Grouping is only a repository concern: each skill keeps its own directory name, so installing `engineering/brutal-advisor` yields a skill named `brutal-advisor`. Topics are open-ended — a new skill that fits none of them gets a new topic rather than a wrong one.
 
@@ -53,6 +54,12 @@ These skills produce a visual artifact rather than a judgement about existing wo
 | Skill | Description |
 |-------|-------------|
 | [eval-harness](./verification/eval-harness/) | Audit, prune, or bootstrap a project's verification and eval harness by repo archetype: enforce real-DUT wiring, immutable `evals/` CI guards, mutant-first checks, sanitized live cassettes, and zero-dependency anti-deception probing |
+
+### knowledge/
+
+| Skill | Description |
+|-------|-------------|
+| [tolaria-clip](./knowledge/tolaria-clip/) | Clip X Articles/tweets, WeChat Official Account posts, and web pages with `ego-browser` directly into a Tolaria vault as `type: Clip` notes and local attachments without `mynote` middleman |
 
 ## Install
 

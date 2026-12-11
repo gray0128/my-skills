@@ -13,6 +13,7 @@
 | [data/](./data/) | 按 HTTP 接口拉取业务数据 |
 | [docs/](./docs/) | 编写、构建、校验与发布技术文档、OINK 知识空间及离线文档成品 |
 | [verification/](./verification/) | 诊断、瘦身或搭建项目的可运行验证与评测底座 |
+| [knowledge/](./knowledge/) | 采集、落盘与整理个人 Markdown 知识库内容 |
 
 分组只影响仓库组织方式：每个 skill 保留自己的目录名，因此安装 `engineering/brutal-advisor` 得到的技能名仍是 `brutal-advisor`。主题是开放集合——新技能找不到合适归属时，新建一个主题，而不是塞进一个不对的主题。
 
@@ -53,6 +54,12 @@
 | Skill | 说明 |
 |-------|------|
 | [eval-harness](./verification/eval-harness/) | 按仓库原型诊断、瘦身或从零搭建项目验证与评测底座：强制落实真机接线与同场景差分校验、不可变 `evals/` 门禁、必败变异先行、脱敏实源录制夹具，并内置零依赖防自欺审计探针 |
+
+### knowledge/
+
+| Skill | 说明 |
+|-------|------|
+| [tolaria-clip](./knowledge/tolaria-clip/) | 用 `ego-browser` 抓取 X Article/推文、微信公众号与网页正文及图片，直写 Tolaria Vault 生成 `type: Clip` 笔记（不经 `mynote` 中转），附带 `Clip`/`Topic` 模板、视图与完整性校验 |
 
 ## 安装
 

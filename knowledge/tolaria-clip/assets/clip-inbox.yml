@@ -1,0 +1,12 @@
+name: 待整理剪藏
+icon: tray
+color: orange
+sort: "property:captured:desc"
+filters:
+  all:
+    - field: type
+      op: equals
+      value: Clip
+    - field: status
+      op: equals
+      value: inbox
