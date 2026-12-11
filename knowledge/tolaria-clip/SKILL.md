@@ -1,6 +1,6 @@
 ---
 name: tolaria-clip
-description: 用 ego-browser 抓取 X Article / 推文、微信公众号与网页正文及图片，直接写入 Tolaria Vault 生成 type: Clip 笔记，不经 mynote 中转。在用户要求剪藏文章链接到 Tolaria、初始化 Vault 的 Clip/Topic 类型与 clip-inbox 视图、排查长文截断或公众号防盗链 403、或按原文与中文译文归位并校验完整性时使用。
+description: "用 ego-browser 抓取 X Article / 推文、微信公众号与网页正文及图片，直接写入 Tolaria Vault 生成 type: Clip 笔记，不经 mynote 中转。在用户要求剪藏文章链接到 Tolaria、初始化 Vault 的 Clip/Topic 类型与 clip-inbox 视图、排查长文截断或公众号防盗链 403、或按原文与中文译文归位并校验完整性时使用。"
 ---
 
 # Tolaria 剪藏流水线（tolaria-clip）
