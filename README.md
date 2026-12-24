@@ -60,6 +60,7 @@ These skills produce a visual artifact rather than a judgement about existing wo
 | Skill | Description |
 |-------|-------------|
 | [tolaria-clip](./knowledge/tolaria-clip/) | Clip X Articles/tweets, WeChat Official Account posts, and web pages with `ego-browser` directly into a Tolaria vault as `type: Clip` notes and local attachments without `mynote` middleman |
+| [memctl-curation](./knowledge/memctl-curation/) | Curate `memctl` memory repositories by content domain and lifecycle: harvest project iteration changes, split cold archives (`notes/archive-<slug>-p<N>.md`), and run four-layer sandbox verification gates |
 
 ## Install
 

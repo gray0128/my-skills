@@ -15,6 +15,7 @@ title: knowledge 主题：个人知识库采集与整理
 | 技能 | 何时用 |
 |---|---|
 | `tolaria-clip` | 用 `ego-browser` 抓取 X Article / 推文 / 微信公众号 / 网页正文与图片，直接写入 Tolaria Vault 生成 `type: Clip` 笔记（不经 `mynote` 中转），并维护 `Clip`/`Topic` 类型、`views/clip-inbox.yml` 与译文/完整性校验 |
+| `memctl-curation` | 按五大内容领域与生命周期整理 `memctl` 记忆仓库，覆盖软件项目迭代变更收割、冷归档分卷（`notes/archive-<slug>-p<N>.md`）与四层沙箱门禁验收 |
 
 ## Invariants
 
