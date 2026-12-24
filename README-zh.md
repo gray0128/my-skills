@@ -59,8 +59,8 @@
 
 | Skill | 说明 |
 |-------|------|
+| [memctl-curation](./knowledge/memctl-curation/) | 按五大内容领域与生命周期整理 `memctl` 记忆库：联动代码仓 `git log` 抓取高信噪比迭代变更与锚点漂移、区分软件项目硬淘汰与个人生活习惯多观测软消解、无损拆分 `notes/archive-*` 冷归档分卷，并内置四层沙箱门禁 |
 | [tolaria-clip](./knowledge/tolaria-clip/) | 用 `ego-browser` 抓取 X Article/推文、微信公众号与网页正文及图片，直写 Tolaria Vault 生成 `type: Clip` 笔记（不经 `mynote` 中转），附带 `Clip`/`Topic` 模板、视图与完整性校验 |
-| [memctl-curation](./knowledge/memctl-curation/) | 按五大内容领域与生命周期整理 `memctl` 记忆仓库：覆盖项目迭代变更收割、冷归档分卷（`notes/archive-<slug>-p<N>.md`）与四层沙箱门禁验收 |
 
 ## 安装
 
