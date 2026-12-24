@@ -50,7 +50,11 @@ function extractInPage(platform) {
   const render = (node) => {
     if (node.nodeType === Node.TEXT_NODE) return node.nodeValue.replace(/\u00a0/g, " ").replace(/\s+/g, " ");
     if (node.nodeType !== Node.ELEMENT_NODE) return "";
-    const tag = node.tagName;
+    // 公众号数学公式用 <span data-formula="..."><svg>...</svg></span> 渲染，直接取 LaTeX 源码；
+    // SVG/MathML 节点的 tagName 在 HTML 文档里是小写，必须转大写才能命中 SKIP
+    const formula = node.getAttribute("data-formula")?.trim();
+    if (formula) return formula.startsWith("$") ? formula : `$${formula}$`;
+    const tag = node.tagName.toUpperCase();
     if (SKIP.has(tag)) return "";
     const inner = () => [...node.childNodes].map(render).join("");
 
@@ -277,7 +281,9 @@ const READY = {
 const X_CONTENT = 'article p, article [class*="whitespace-pre-wrap"]';
 
 const task = await taskSpace(`clip import ${platform}`);
-const page = (await task.pages())[0] ?? (await task.newPage());
+// 必须无条件新建页面：task.pages()[0] 在 ego-browser 下会拿到扩展接管的 chrome://newtab，
+// 对它做 CDP 操作会被拒，page.goto 直接失败
+const page = await task.newPage();
 
 await page.goto(JOB.url, { timeout: 60000, waitUntil: "domcontentloaded" });
 await page.waitForSelector(READY[platform], { timeout: 20000, state: "attached" });
