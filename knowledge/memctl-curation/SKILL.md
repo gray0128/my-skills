@@ -28,7 +28,7 @@ python3 scripts/inspect_curation_radar.py \
   --since YYYY-MM-DD
 ```
 
-机器可读输出追加 `--json`。若当前宿主处于受限工作区沙箱无法在终端读 `~/memory`，改用 MCP 并行调用 `memory_read(path="MEMORY.md")` 与 `memory_dream_prepare(project="<repo-name>")` 获取 `findings`、`sessions`（含 `toolOutcomes`）与 `relatedExistingEntries`。
+机器可读输出追加 `--json`。若当前宿主处于受限工作区沙箱无法在终端读 `~/memory`，改用 MCP 并行调用 `memory_read(path="MEMORY.md", includeRaw=true)` 与 `memory_dream_prepare(project="<repo-name>")` 获取 `findings`、`sessions`（含 `toolOutcomes`）与 `relatedExistingEntries`。
 
 完成标准：明确本次整理的作用域（单项目增量 vs 全库巡检）、各受影响文件的领域类型（`D1`–`D5`）、存在的具体告警码及应选用的写入通道（`Mode A` / `Mode B` / `Mode C`）。
 
@@ -85,7 +85,7 @@ python3 scripts/inspect_curation_radar.py \
 | **Mode B（整文件重排与根索引大修）**<br>`dream --prepare --include-all-files` + `dream --propose` **`files[]`** | 全库重排、批量清理 `MEMORY.md` `## Index` 的 `COLD_ARCHIVE_HOT_LEAK` / `BARE_INDEX_LINK`、批量补标 `[project: <repo>]` | 可自由重构完整文件文本；跨文件原样搬移 `kind: event` 通过 `EventRemovals` 守恒校验。无新会话引用时不可改写存量条目的 `factText`。 |
 | **Mode C（受控全库大修）**<br>四层沙箱门禁 + 串行 `memctl write` | 用户**显式授权**直接执行大规模存量瘦身（单批 `> 30` 条状态重写，或经用户白名单批准用 `rm --force-delete-event` / `write --force-delete-event` 清理历史误标的冗余 `event`） | 必须先冻结基线并在 `/tmp` 隔离沙箱跑通 `audit_curation_gates.py` 的 `selftest` + `verify-draft`（Gate 0/1/2 全绿），再以 `AGENT_MEMORY_BACKGROUND=0` 串行落盘，最后跑 `verify-live` 与 `memctl sync --wait`。 |
 
-> **原生 `doctor` 覆盖说明**：`COLD_ARCHIVE_HOT_LEAK`、`BARE_INDEX_LINK`、`ENTRY_LINE_BLOAT`、跨文件 `CONTRADICTION_CANDIDATE`（自动排除冷归档层）、冷归档分档 `TOPIC_BLOAT`（活跃 `150` 行 / `16 KiB`，冷归档 `400` 行 / `48 KiB`）以及 `!anchor` 的 `RESOLVED_CONDITION_ANCHOR` 现已内置于原生 `memctl doctor [--workspace DIR]` 与 `propose` 守卫；外置 `audit_curation_gates.py` 仍保留用于 Mode C 的基线条目 100% 去向台账核对与机器字面量回归检查。
+> **原生 `doctor` 覆盖说明**：`COLD_ARCHIVE_HOT_LEAK`、`BARE_INDEX_LINK`、`ENTRY_LINE_BLOAT`、`CONTRADICTION_CANDIDATE`（均自动排除冷归档层）、冷归档分档 `TOPIC_BLOAT`（活跃 `150` 行 / `16 KiB`，冷归档 `400` 行 / `48 KiB`）以及 `!anchor` 的 `RESOLVED_CONDITION_ANCHOR` 现已内置于原生 `memctl doctor [--workspace DIR]` 与 `propose` 守卫；外置 `audit_curation_gates.py` 仍保留用于 Mode C 的基线条目 100% 去向台账核对与机器字面量回归检查。
 
 ### 3.2 冷归档防热泄漏四条铁律（所有通道强制遵守）
 
@@ -119,7 +119,7 @@ python3 scripts/audit_curation_gates.py verify-draft \
   --draft-bundle /tmp/memctl-curation/draft_bundle.json \
   --scope pilot
 
-# 4. 门禁全绿后：以 AGENT_MEMORY_BACKGROUND=0 串行执行受管 memctl write（先立冷归档回读确认，后改热文件）
+# 4. 门禁全绿后：以 AGENT_MEMORY_BACKGROUND=0 串行执行受管 memctl write（已存在文件先用 memctl read <path> --raw --json 取 fileRevision；先立冷归档回读确认，后改热文件）
 
 # 5. Gate 3：生产主库终验、原生诊断与远端同步
 python3 scripts/audit_curation_gates.py verify-live \
