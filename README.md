@@ -14,6 +14,7 @@ Personal agent skills, grouped into topic directories.
 | [docs/](./docs/) | Authoring, building, validating, and publishing project documentation and knowledge hubs |
 | [verification/](./verification/) | Building, auditing, and hardening project verification and evaluation harnesses |
 | [knowledge/](./knowledge/) | Clipping, structuring, and organizing personal Markdown knowledge vaults |
+| [exploration/](./exploration/) | Multi-path technical exploration, quantitative hill-climbing, and clean-room differential convergence |
 
 Grouping is only a repository concern: each skill keeps its own directory name, so installing `engineering/brutal-advisor` yields a skill named `brutal-advisor`. Topics are open-ended — a new skill that fits none of them gets a new topic rather than a wrong one.
 
@@ -62,6 +63,12 @@ These skills produce a visual artifact rather than a judgement about existing wo
 |-------|-------------|
 | [memctl-curation](./knowledge/memctl-curation/) | Curate `memctl` memory vaults by content domain and lifecycle: harvest high-signal software iteration diffs, separate personal habit confidence gating from code-anchored truth, split `notes/archive-*` cold volumes without hot leaks, and verify via a 4-gate deterministic sandbox harness |
 | [tolaria-clip](./knowledge/tolaria-clip/) | Clip X Articles/tweets, WeChat Official Account posts, and web pages with `ego-browser` directly into a Tolaria vault as `type: Clip` notes and local attachments without `mynote` middleman |
+
+### exploration/
+
+| Skill | Description |
+|-------|-------------|
+| [multi-path-engineering](./exploration/multi-path-engineering/) | Tackle open-ended architecture migrations and high-bar performance quests on an isolated branch: enforce binary hard gates, 100-point rubric, 5 formal stop rules, multi-fidelity worktree bakeoff & grafting, clean-room cross-language differential oracles, unambiguous standard specs, and full retirement blast-radius cleanup |
 
 ## Install
 

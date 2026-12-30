@@ -14,6 +14,7 @@
 | [docs/](./docs/) | 编写、构建、校验与发布技术文档、OINK 知识空间及离线文档成品 |
 | [verification/](./verification/) | 诊断、瘦身或搭建项目的可运行验证与评测底座 |
 | [knowledge/](./knowledge/) | 采集、落盘与整理个人 Markdown 知识库内容 |
+| [exploration/](./exploration/) | 多路径技术攻坚、定量爬山寻优与洁净室异构差分收敛 |
 
 分组只影响仓库组织方式：每个 skill 保留自己的目录名，因此安装 `engineering/brutal-advisor` 得到的技能名仍是 `brutal-advisor`。主题是开放集合——新技能找不到合适归属时，新建一个主题，而不是塞进一个不对的主题。
 
@@ -62,6 +63,12 @@
 |-------|------|
 | [memctl-curation](./knowledge/memctl-curation/) | 按五大内容领域与生命周期整理 `memctl` 记忆库：联动代码仓 `git log` 抓取高信噪比迭代变更与锚点漂移、区分软件项目硬淘汰与个人生活习惯多观测软消解、无损拆分 `notes/archive-*` 冷归档分卷，并内置四层沙箱门禁 |
 | [tolaria-clip](./knowledge/tolaria-clip/) | 用 `ego-browser` 抓取 X Article/推文、微信公众号与网页正文及图片，直写 Tolaria Vault 生成 `type: Clip` 笔记（不经 `mynote` 中转），附带 `Clip`/`Topic` 模板、视图与完整性校验 |
+
+### exploration/
+
+| Skill | 说明 |
+|-------|------|
+| [multi-path-engineering](./exploration/multi-path-engineering/) | 面向无既定单一路径的激进架构重构、跨运行时引擎迁移或数量级性能突破：在隔离分支锁定二元硬门禁、百分制评分卡与五类停机准则，驱动多保真度并行原型、跨分支嫁接、单瓶颈爬山台账、生产产物与洁净室异构差分核验、无歧义算法规约披露及旧架构爆炸半径清零 |
 
 ## 安装
 
